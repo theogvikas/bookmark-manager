@@ -16,7 +16,7 @@ Built with **Bun**, **TypeScript**, **GraphQL Yoga**, **PostgreSQL**, and **Pris
 ## Prerequisites
 
 - [Bun](https://bun.sh) installed (`curl -fsSL https://bun.sh/install | bash`)
-- [Docker](https://www.docker.com/) + Docker Compose installed
+- [PostgreSQL](https://www.postgresql.org/download/) installed and running locally
 
 ## Setup
 
@@ -24,10 +24,11 @@ Built with **Bun**, **TypeScript**, **GraphQL Yoga**, **PostgreSQL**, and **Pris
 # 1. Install dependencies
 bun install
 
-# 2. Start PostgreSQL in Docker
-docker compose up -d
+# 2. Create a local PostgreSQL database named "bookmarks"
+#    (e.g. `createdb bookmarks`, or via your PostgreSQL client of choice)
 
-# 3. Copy the example env file (already pre-filled to match docker-compose.yml)
+# 3. Copy the example env file and update DATABASE_URL with your local
+#    PostgreSQL username/password
 cp .env.example .env
 
 # 4. Run Prisma migrations to create the database tables
@@ -42,11 +43,10 @@ browser for the interactive GraphiQL playground.
 
 ## Running tests
 
-Tests are **integration tests** — they run against the real PostgreSQL database from
-`docker compose`, so make sure the database is up and migrated first:
+Tests are **integration tests** — they run against a real local PostgreSQL database,
+so make sure it's running and migrated first:
 
 ```bash
-docker compose up -d
 bunx prisma migrate dev
 bun test
 ```
@@ -153,7 +153,6 @@ To get the next page, pass the previous `endCursor` as the `after` argument.
 
 ```
 bookmark-manager/
-├── docker-compose.yml   # PostgreSQL for local dev
 ├── prisma/
 │   └── schema.prisma    # Database schema (Folder, Bookmark)
 ├── src/
